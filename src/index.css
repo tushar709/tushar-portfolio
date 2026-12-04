@@ -1,0 +1,35 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  font-family: 'Geist', sans-serif;
+  background: #0D0E11;
+  color: #F5F5F7;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0D0E11;
+}
+
+button, a {
+  cursor: pointer;
+}
+
+::selection {
+  background: #FF5A1F;
+  color: #0D0E11;
+}
