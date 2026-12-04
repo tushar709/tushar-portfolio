@@ -1492,3 +1492,383 @@ footer {
     display: none;
   }
 }
+
+
+/* =====================================
+   CREATIVE FOOTER
+===================================== */
+
+.creative-footer {
+  position: relative;
+  padding: 55px 3.5% 25px;
+  background: #0b0c0f;
+  border-top: 1px solid #25262b;
+  overflow: hidden;
+}
+
+/* Footer columns */
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.15fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.footer-column h4 {
+  color: #f5f5f7;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.footer-column a,
+.footer-column p {
+  color: #999ba5;
+  font-size: 12px;
+  text-decoration: none;
+  line-height: 1.5;
+  transition: color 0.3s ease;
+}
+
+.footer-column a:hover {
+  color: #ff5a1f;
+}
+
+/* Workspace */
+
+.footer-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #36cf82;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.footer-status span {
+  width: 7px;
+  height: 7px;
+  background: #36cf82;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #36cf82;
+}
+
+.footer-column a.footer-conversation {
+  color: #ff5a1f;
+  font-weight: 600;
+}
+
+/* Email copy */
+
+.email-column > p {
+  margin-bottom: 3px;
+}
+
+.email-copy-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  border: 1px solid #303138;
+  border-radius: 12px;
+  background: #15161b;
+  overflow: hidden;
+}
+
+.email-copy-box span {
+  min-width: 0;
+  padding: 11px 10px;
+  color: #ddd;
+  font-family: monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.email-copy-box button {
+  align-self: stretch;
+  padding: 0 17px;
+  background: #ff5a1f;
+  border: none;
+  color: #111;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.email-copy-box button:hover {
+  background: #ff8055;
+}
+
+/* Giant TUSHAR wordmark */
+
+.footer-wordmark {
+  position: relative;
+  min-height: 330px;
+  margin: 45px auto 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.footer-wordmark h1 {
+  color: #f5f5f7;
+  font-size: clamp(100px, 17vw, 225px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -12px;
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Floating stickers */
+
+.wordmark-sticker {
+  position: absolute;
+  z-index: 2;
+  width: 62px;
+  height: 55px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 3px solid #101115;
+  border-radius: 13px;
+  background: #f5f5f7;
+  color: #111;
+  font-size: 19px;
+  font-weight: 900;
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+}
+
+.sticker-terminal {
+  top: 20%;
+  left: 27%;
+  width: 68px;
+  height: 48px;
+  transform: rotate(7deg);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-content: center;
+  gap: 5px;
+  padding: 7px;
+}
+
+.sticker-terminal span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #36cf82;
+}
+
+.sticker-terminal strong {
+  color: #ff5a1f;
+  font-size: 18px;
+}
+
+.sticker-code-left {
+  left: 17%;
+  bottom: 20%;
+  transform: rotate(-9deg);
+  color: #ff5a1f;
+}
+
+.sticker-ai {
+  width: 75px;
+  height: 75px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  background: #ff5a1f;
+  font-size: 15px;
+  text-align: center;
+  line-height: 1.2;
+  border-radius: 16px;
+}
+
+.sticker-code-right {
+  right: 17%;
+  top: 22%;
+  transform: rotate(9deg);
+}
+
+.sticker-braces {
+  right: 33%;
+  bottom: 17%;
+  transform: rotate(5deg);
+  font-size: 22px;
+}
+
+/* Bottom footer */
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding-top: 20px;
+  border-top: 1px solid #25262b;
+  color: #777983;
+  font-size: 11px;
+}
+
+/* Floating buttons */
+
+.floating-actions {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.back-to-top,
+.floating-contact {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 21px;
+  transition: 0.3s;
+}
+
+.back-to-top {
+  background: #17181d;
+  border: 1px solid #303138;
+  color: white;
+}
+
+.floating-contact {
+  background: #ff5a1f;
+  color: #111;
+}
+
+.back-to-top:hover,
+.floating-contact:hover {
+  transform: translateY(-4px);
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 35px;
+  }
+
+  .footer-wordmark h1 {
+    font-size: 16vw;
+    letter-spacing: -7px;
+  }
+
+  .footer-wordmark {
+    min-height: 260px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 550px) {
+  .creative-footer {
+    padding: 40px 6% 20px;
+  }
+
+  .footer-top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+
+  .footer-column h4 {
+    font-size: 13px;
+  }
+
+  .footer-column a,
+  .footer-column p {
+    font-size: 11px;
+  }
+
+  .email-copy-box {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .email-copy-box button {
+    min-height: 35px;
+  }
+
+  .footer-wordmark {
+    min-height: 160px;
+    margin: 45px auto;
+  }
+
+  .footer-wordmark h1 {
+    font-size: 17vw;
+    letter-spacing: -4px;
+  }
+
+  .wordmark-sticker {
+    width: 43px;
+    height: 40px;
+    font-size: 13px;
+    border-radius: 9px;
+  }
+
+  .sticker-terminal {
+    width: 48px;
+    height: 38px;
+    left: 23%;
+    top: 5%;
+  }
+
+  .sticker-ai {
+    width: 55px;
+    height: 55px;
+    font-size: 11px;
+  }
+
+  .sticker-code-left {
+    left: 12%;
+    bottom: 5%;
+  }
+
+  .sticker-code-right {
+    right: 10%;
+    top: 5%;
+  }
+
+  .sticker-braces {
+    right: 25%;
+    bottom: 2%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.7;
+  }
+
+  .floating-actions {
+    right: 13px;
+    bottom: 15px;
+  }
+
+  .back-to-top,
+  .floating-contact {
+    width: 40px;
+    height: 40px;
+  }
+}

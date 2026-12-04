@@ -1,4 +1,5 @@
 
+
 import { useState } from "react";
 import Skills from "./Skills";
 import Projects from "./Projects";
@@ -11,12 +12,32 @@ function App() {
   // Mobile navigation state
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // Email copy state
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const email = "tusharsen508@gmail.com";
+
   const closeMenu = () => setMenuOpen(false);
+
+  // Copy email to clipboard
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setEmailCopied(true);
+
+      setTimeout(() => {
+        setEmailCopied(false);
+      }, 2000);
+    } catch (error) {
+      window.location.href = `mailto:${email}`;
+    }
+  };
 
   return (
     <div className="portfolio">
 
-      {/* Navbar */}
+      {/* ================= NAVBAR ================= */}
+
       <nav className="navbar">
 
         <a
@@ -60,10 +81,11 @@ function App() {
 
       </nav>
 
-      {/* Hero Section */}
+
+      {/* ================= HERO SECTION ================= */}
+
       <section className="hero" id="home">
 
-        {/* Hero Content */}
         <div className="hero-content">
 
           <div className="availability">
@@ -156,7 +178,9 @@ function App() {
 
       </section>
 
-      {/* About Section */}
+
+      {/* ================= ABOUT SECTION ================= */}
+
       <section className="section" id="about">
 
         <p className="section-tag">
@@ -178,28 +202,213 @@ function App() {
 
       </section>
 
-      {/* Skills Section */}
+
+      {/* ================= SKILLS ================= */}
+
       <Skills />
 
-      {/* Projects Section */}
+
+      {/* ================= PROJECTS ================= */}
+
       <Projects />
 
-      {/* Education Section */}
+
+      {/* ================= EDUCATION ================= */}
+
       <Education />
 
-      {/* Certificates Section */}
+
+      {/* ================= CERTIFICATES ================= */}
+
       <Certificates />
 
-      {/* Contact Section */}
+
+      {/* ================= CONTACT ================= */}
+
       <Contact />
 
-      {/* Footer */}
-      <footer>
-        © 2026 Tushar Sen. Built with passion and code.
+
+      {/* ================= CREATIVE FOOTER ================= */}
+
+      <footer className="creative-footer">
+
+        {/* Footer Columns */}
+        <div className="footer-top">
+
+          {/* Navigation */}
+          <div className="footer-column">
+
+            <h4>Navigation</h4>
+
+            <a href="#about">About Me</a>
+            <a href="#skills">Tech Arsenal</a>
+            <a href="#projects">Projects</a>
+            <a href="#certificates">Credentials</a>
+
+          </div>
+
+
+          {/* Connect */}
+          <div className="footer-column">
+
+            <h4>Connect</h4>
+
+            <a
+              href="https://github.com/tushar709"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+            </a>
+
+            <a
+              href="YOUR_LINKEDIN_URL"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+
+            <a href={`mailto:${email}`}>
+              Email
+            </a>
+
+            <a href="#contact">
+              Contact Form
+            </a>
+
+          </div>
+
+
+          {/* Workspace */}
+          <div className="footer-column workspace-column">
+
+            <h4>Workspace</h4>
+
+            <p>
+              Bhopal, India · IST (UTC+5:30)
+            </p>
+
+            <div className="footer-status">
+              <span></span>
+              git: open to internships
+            </div>
+
+            <a
+              href="#contact"
+              className="footer-conversation"
+            >
+              Start a conversation ↗
+            </a>
+
+          </div>
+
+
+          {/* Email Copy */}
+          <div className="footer-column email-column">
+
+            <p>Copy my email directly.</p>
+
+            <div className="email-copy-box">
+
+              <span>
+                <span className="email-icon">✉</span>
+                {email}
+              </span>
+
+              <button onClick={handleCopyEmail}>
+                {emailCopied ? "COPIED" : "COPY"}
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        {/* Giant TUSHAR Wordmark */}
+        <div className="footer-wordmark">
+
+          {/* Terminal Sticker */}
+          <div className="wordmark-sticker sticker-terminal">
+            <span></span>
+            <span></span>
+            <span></span>
+            <strong>›_</strong>
+          </div>
+
+          {/* Left Code Sticker */}
+          <div className="wordmark-sticker sticker-code-left">
+            &lt; /&gt;
+          </div>
+
+          {/* Main Name */}
+          <h1>TUSHAR</h1>
+
+          {/* AI/ML Sticker */}
+          <div className="wordmark-sticker sticker-ai">
+            AI/ML
+            <br />
+            LAB
+          </div>
+
+          {/* Right Code Sticker */}
+          <div className="wordmark-sticker sticker-code-right">
+            &lt;/&gt;
+          </div>
+
+          {/* Braces Sticker */}
+          <div className="wordmark-sticker sticker-braces">
+            {"{ }"}
+          </div>
+
+        </div>
+
+
+        {/* Footer Bottom */}
+        <div className="footer-bottom">
+
+          <span>
+            © 2026 Tushar Sen. All rights reserved.
+          </span>
+
+          <span>
+            Designed & built with passion and code.
+          </span>
+
+        </div>
+
       </footer>
+
+
+      {/* ================= FLOATING ACTION BUTTONS ================= */}
+
+      <div className="floating-actions">
+
+        <a
+          href="#home"
+          className="back-to-top"
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          ↑
+        </a>
+
+        <a
+          href="#contact"
+          className="floating-contact"
+          aria-label="Contact me"
+          title="Contact me"
+        >
+          ▤
+        </a>
+
+      </div>
 
     </div>
   );
 }
 
 export default App;
+
