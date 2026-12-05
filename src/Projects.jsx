@@ -30,7 +30,7 @@ const projects = [
       'A multimodal AI research project combining news text, images and source credibility to identify potentially misleading news.',
     technologies: ['Python', 'PyTorch', 'DistilBERT', 'CLIP'],
     image: '/projects/fake-news.png',
-    github: 'https://github.com/tushar709',
+    github: 'https://github.com/tushar709/multimodal-fake-news-detection.git',
     status: 'Ongoing Research'
   }
 ]
