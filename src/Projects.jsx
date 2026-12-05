@@ -7,7 +7,7 @@ const projects = [
     description:
       'An automated attendance management system using face recognition, voice recognition and QR-based registration.',
     technologies: ['Python', 'OpenCV', 'Streamlit', 'SVC'],
-    image: '/projects/attendance.png',
+    image: '/projects/ai%20attendance.jpg',
     github: 'https://github.com/tushar709',
     status: 'Completed'
   },
@@ -18,7 +18,7 @@ const projects = [
     description:
       'A machine learning project using K-Means clustering for customer segmentation and data-driven insights.',
     technologies: ['Python', 'Pandas', 'NumPy', 'Scikit-learn'],
-    image: '/projects/smart-cart.png',
+    image: '/projects/smart%20cart.jpg',
     github: 'https://github.com/tushar709/smart-cart',
     status: 'Completed'
   },
@@ -29,7 +29,7 @@ const projects = [
     description:
       'A multimodal AI research project combining news text, images and source credibility to identify potentially misleading news.',
     technologies: ['Python', 'PyTorch', 'DistilBERT', 'CLIP'],
-    image: '/projects/fake-news.png',
+    image: '/projects/fake_news.png',
     github: 'https://github.com/tushar709/multimodal-fake-news-detection.git',
     status: 'Ongoing Research'
   }
