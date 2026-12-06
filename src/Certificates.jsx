@@ -1,11 +1,22 @@
-
 import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowUpRight,
+  Award,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  ShieldCheck,
+} from "lucide-react";
+import { EASE_OUT_EXPO } from "./motionConstants";
+import { Reveal } from "./MotionPrimitives";
 
 const certificates = [
   {
     title: "Introduction to Soft Computing",
     issuer: "NPTEL · IIT Kharagpur",
     issuerGroup: "NPTEL",
+    track: "ai-cloud",
     year: "2026",
     date: "Jan – Mar 2026",
     category: "Artificial Intelligence",
@@ -16,6 +27,7 @@ const certificates = [
     title: "Google IT Support",
     issuer: "Google · Coursera",
     issuerGroup: "Google",
+    track: "it-security",
     year: "2026",
     date: "February 2026",
     category: "IT & Networking",
@@ -23,19 +35,32 @@ const certificates = [
     file: "/certificates/google-it-support.pdf",
   },
   {
-    title: "AWS Technical Essentials",
+    title: "IT Security",
+    issuer: "Google · Coursera",
+    issuerGroup: "Google",
+    track: "it-security",
+    year: "2026",
+    date: "2026",
+    category: "Cybersecurity",
+    result: "Course Certificate",
+    file: "/certificates/Coursera%20it.pdf",
+  },
+  {
+    title: "AWS Training",
     issuer: "Amazon Web Services",
     issuerGroup: "AWS",
+    track: "ai-cloud",
     year: "2025",
     date: "September 2025",
     category: "Cloud Computing",
     result: "Completion Certificate",
-    file: "/certificates/aws-technical-essentials.pdf",
+    file: "/certificates/aws%20training%20certificate.pdf",
   },
   {
     title: "Cloud Computing",
     issuer: "NPTEL · IIT Kharagpur",
     issuerGroup: "NPTEL",
+    track: "ai-cloud",
     year: "2025",
     date: "Jan – Apr 2025",
     category: "Cloud Computing",
@@ -46,12 +71,19 @@ const certificates = [
     title: "National Financial Literacy Quiz",
     issuer: "NISM · SEBI",
     issuerGroup: "NISM",
+    track: "achievements",
     year: "2026",
     date: "2026",
     category: "Achievement",
     result: "College Round · Participation",
     file: "/certificates/financial-literacy-quiz.pdf",
   },
+];
+
+const tabs = [
+  { id: "all", label: "All Credentials", Icon: Layers },
+  { id: "ai-cloud", label: "AI & Cloud", Icon: Award },
+  { id: "it-security", label: "IT & Security", Icon: ShieldCheck },
 ];
 
 const issuers = ["All Issuers", "NPTEL", "Google", "AWS", "NISM"];
@@ -61,23 +93,24 @@ function Certificates() {
   const [selectedIssuer, setSelectedIssuer] = useState("All Issuers");
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const filteredCertificates =
-    activeTab === "badges"
-      ? []
-      : certificates.filter((certificate) => {
-          return (
-            selectedIssuer === "All Issuers" ||
-            certificate.issuerGroup === selectedIssuer
-          );
-        });
+  const filteredCertificates = certificates.filter((certificate) => {
+    const matchesTab = activeTab === "all" || certificate.track === activeTab;
+    const matchesIssuer =
+      selectedIssuer === "All Issuers" ||
+      certificate.issuerGroup === selectedIssuer;
+    return matchesTab && matchesIssuer;
+  });
 
   const total = filteredCertificates.length;
+  const safeIndex = total > 0 ? activeIndex % total : 0;
 
   const goToPrevious = () => {
+    if (total === 0) return;
     setActiveIndex((current) => (current - 1 + total) % total);
   };
 
   const goToNext = () => {
+    if (total === 0) return;
     setActiveIndex((current) => (current + 1) % total);
   };
 
@@ -94,87 +127,80 @@ function Certificates() {
 
   const visibleCertificates = filteredCertificates
     .map((certificate, index) => {
-      let position = (index - activeIndex + total) % total;
+      if (total === 1) {
+        return { certificate, index, position: 0 };
+      }
 
+      let position = (index - safeIndex + total) % total;
       if (position > total / 2) {
         position -= total;
       }
 
       return { certificate, index, position };
     })
-    .filter(({ position }) => Math.abs(position) <= 1);
+    .filter(({ position }) => Math.abs(position) <= 1)
+    .sort((a, b) => a.position - b.position);
 
   return (
     <section className="certificates-section" id="certificates">
-
-      {/* Heading */}
-      <div className="credentials-heading">
+      <Reveal className="section-heading credentials-heading">
         <div>
-          <p className="section-tag">
-            05 / PROFESSIONAL CREDENTIALS
-          </p>
-
+          <p className="section-tag">05 / PROFESSIONAL CREDENTIALS</p>
           <h2>
-            Professional <span>Credentials</span>
+            Verified <span>Credentials</span>
           </h2>
-
           <p className="credentials-subtitle">
-            Verified certificates and achievements across
-            machine learning, cloud, and software engineering.
+            Verified certificates and achievements across artificial
+            intelligence, cloud computing, IT security, and networking.
           </p>
         </div>
-      </div>
+      </Reveal>
 
       {/* Tabs */}
-      <div className="credentials-tabs">
-        <button
-          className={activeTab === "all" ? "active" : ""}
-          onClick={() => changeTab("all")}
-        >
-          ◈ All <span>05</span>
-        </button>
+      <div className="credentials-tabs" role="tablist" aria-label="Credential categories">
+        {tabs.map(({ id, label, Icon }) => {
+          const count =
+            id === "all"
+              ? certificates.length
+              : certificates.filter((c) => c.track === id).length;
 
-        <button
-          className={activeTab === "certificates" ? "active" : ""}
-          onClick={() => changeTab("certificates")}
-        >
-          ♙ Certificates <span>05</span>
-        </button>
-
-        <button
-          className={activeTab === "badges" ? "active" : ""}
-          onClick={() => changeTab("badges")}
-        >
-          ◉ Skill Badges <span>00</span>
-        </button>
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === id}
+              className={activeTab === id ? "active" : ""}
+              onClick={() => changeTab(id)}
+            >
+              <Icon size={15} aria-hidden="true" />
+              {label}
+              <span>{String(count).padStart(2, "0")}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Issuer filters */}
-      {activeTab !== "badges" && (
-        <div className="issuer-filters">
-          {issuers.map((issuer) => (
-            <button
-              key={issuer}
-              className={
-                selectedIssuer === issuer ? "selected" : ""
-              }
-              onClick={() => changeIssuer(issuer)}
-            >
-              {issuer}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="issuer-filters">
+        {issuers.map((issuer) => (
+          <button
+            key={issuer}
+            type="button"
+            className={selectedIssuer === issuer ? "selected" : ""}
+            onClick={() => changeIssuer(issuer)}
+          >
+            {issuer}
+          </button>
+        ))}
+      </div>
 
       {/* Carousel */}
-      <div className="credentials-carousel">
-
+      <Reveal delay={0.08} className="credentials-carousel">
         <div className="carousel-header">
           <div className="carousel-label">
-            <span className="orange-dot"></span>
-            <strong>
-              {activeTab === "badges" ? "Skill Badges" : "Certificates"}
-            </strong>
+            <span className="orange-dot" />
+            <strong>Certificates</strong>
             <span className="carousel-hint">
               · Click side cards or use arrow buttons
             </span>
@@ -183,33 +209,48 @@ function Certificates() {
           {total > 0 && (
             <div className="carousel-controls">
               <span className="carousel-counter">
-                {String(activeIndex + 1).padStart(2, "0")} /
-                {" "}{String(total).padStart(2, "0")}
+                {String(safeIndex + 1).padStart(2, "0")} /{" "}
+                {String(total).padStart(2, "0")}
               </span>
 
               <button
+                type="button"
                 onClick={goToPrevious}
                 aria-label="Previous certificate"
               >
-                ‹
+                <ChevronLeft size={18} />
               </button>
 
               <button
+                type="button"
                 onClick={goToNext}
                 aria-label="Next certificate"
               >
-                ›
+                <ChevronRight size={18} />
               </button>
             </div>
           )}
         </div>
 
         {total > 0 ? (
-          <div className="certificate-carousel-track">
-            {visibleCertificates.map(
-              ({ certificate, index, position }) => (
-                <article
+          <div
+            className={`certificate-carousel-track ${
+              total === 1 ? "single-card" : total === 2 ? "two-cards" : ""
+            }`}
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visibleCertificates.map(({ certificate, index, position }) => (
+                <motion.article
                   key={certificate.title}
+                  layout
+                  initial={{ opacity: 0, scale: 0.92, y: 14 }}
+                  animate={{
+                    opacity: position === 0 ? 1 : 0.78,
+                    scale: position === 0 ? 1.03 : 0.96,
+                    y: 0,
+                  }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  transition={{ duration: 0.35, ease: EASE_OUT_EXPO }}
                   className={`credential-card ${
                     position === 0
                       ? "center-card"
@@ -222,6 +263,12 @@ function Certificates() {
                     if (event.key === "Enter" || event.key === " ") {
                       event.preventDefault();
                       setActiveIndex(index);
+                    } else if (event.key === "ArrowLeft") {
+                      event.preventDefault();
+                      goToPrevious();
+                    } else if (event.key === "ArrowRight") {
+                      event.preventDefault();
+                      goToNext();
                     }
                   }}
                   tabIndex={0}
@@ -231,20 +278,14 @@ function Certificates() {
                     <span className="issuer-pill">
                       {certificate.issuerGroup}
                     </span>
-                    <span className="credential-year">
-                      {certificate.year}
-                    </span>
+                    <span className="credential-year">{certificate.year}</span>
                   </div>
 
                   <div className="certificate-preview">
                     <p className="preview-category">
-                      {certificate.result.includes("Skill")
-                        ? "SKILL BADGE"
-                        : "CERTIFICATE OF COMPLETION"}
+                      {certificate.result.toUpperCase()}
                     </p>
-
                     <p className="preview-name">Tushar Sen</p>
-
                     <h3>{certificate.title}</h3>
                   </div>
 
@@ -252,9 +293,7 @@ function Certificates() {
                     {certificate.category} · {certificate.issuer}
                   </p>
 
-                  <p className="credential-date">
-                    {certificate.date}
-                  </p>
+                  <p className="credential-date">{certificate.date}</p>
 
                   <a
                     href={certificate.file}
@@ -263,28 +302,22 @@ function Certificates() {
                     className="credential-view-button"
                     onClick={(event) => event.stopPropagation()}
                   >
-                    View Certificate ↗
+                    View Certificate <ArrowUpRight size={14} />
                   </a>
-                </article>
-              )
-            )}
+                </motion.article>
+              ))}
+            </AnimatePresence>
           </div>
         ) : (
           <div className="credentials-empty">
-            <span>✦</span>
-            <h3>No skill badges added yet</h3>
-            <p>
-              Your skill badges will appear here when you add them.
-            </p>
+            <Award size={32} aria-hidden="true" />
+            <h3>No certificates match this filter</h3>
+            <p>Try switching the category tab or selecting All Issuers.</p>
           </div>
         )}
+      </Reveal>
 
-      </div>
-
-      <p className="certificate-footer">
-        Always learning. Always building.
-      </p>
-
+      <p className="certificate-footer">Always learning. Always building.</p>
     </section>
   );
 }
