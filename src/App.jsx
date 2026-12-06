@@ -121,7 +121,7 @@ function App() {
             </a>
 
             <a
-              href="/resume.pdf"
+              href="/documents/resume.pdf"
               download="Tushar_Sen_Resume.pdf"
               className="btn-resume"
             >
