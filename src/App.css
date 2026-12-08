@@ -506,6 +506,7 @@
   margin: 0 auto;
   padding: 96px 5%;
   border-top: 1px solid var(--border-subtle);
+  scroll-margin-top: 84px;
 }
 
 .section h2,
@@ -1727,7 +1728,17 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.contact-form button {
+.contact-form input:-webkit-autofill,
+.contact-form input:-webkit-autofill:hover,
+.contact-form input:-webkit-autofill:focus,
+.contact-form textarea:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--bg-canvas) inset;
+  -webkit-text-fill-color: var(--text-primary);
+  caret-color: var(--text-primary);
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.contact-form .contact-submit-btn {
   margin-top: 24px;
   padding: 15px 22px;
   background: var(--accent);
@@ -1743,12 +1754,12 @@
   transition: background 0.25s ease, box-shadow 0.25s ease;
 }
 
-.contact-form button:hover:not(:disabled) {
+.contact-form .contact-submit-btn:hover:not(:disabled) {
   background: var(--accent-hover);
   box-shadow: 0 10px 24px var(--accent-glow);
 }
 
-.contact-form button:disabled {
+.contact-form .contact-submit-btn:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
@@ -1776,6 +1787,46 @@
   color: #ff6b6b;
   border: 1px solid rgba(255, 107, 107, 0.35);
   background: rgba(255, 107, 107, 0.1);
+  align-items: flex-start;
+}
+
+.form-status-icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form-status-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.form-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 107, 107, 0.45);
+  color: var(--text-primary);
+  background: var(--bg-card);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.form-fallback-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* =====================================

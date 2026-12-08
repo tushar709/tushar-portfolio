@@ -3,7 +3,9 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowUpRight,
+  Check,
   CheckCircle2,
+  Copy,
   Mail,
   MapPin,
   Phone,
@@ -12,6 +14,11 @@ import {
 import { EASE_OUT_EXPO } from "./motionConstants";
 import { Reveal } from "./MotionPrimitives";
 
+const CONTACT_EMAIL = "tusharsen508@gmail.com";
+const WEB3FORMS_KEY =
+  import.meta.env.VITE_WEB3FORMS_KEY || "2d66fcc1-9b19-43ff-b8c9-b97702f4b152";
+const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
+
 function Contact() {
   const [form, setForm] = useState({
     name: "",
@@ -19,7 +26,9 @@ function Contact() {
     message: "",
   });
 
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [copiedFallback, setCopiedFallback] = useState(false);
 
   const handleChange = (e) => {
     setForm({
@@ -28,43 +37,118 @@ function Contact() {
     });
   };
 
+  const buildMailtoHref = () => {
+    const subject = encodeURIComponent(
+      `Portfolio Inquiry from ${form.name || "Visitor"}`
+    );
+    const body = encodeURIComponent(
+      `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`
+    );
+    return `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+  };
+
+  const handleCopyFallback = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopiedFallback(true);
+      setTimeout(() => setCopiedFallback(false), 2000);
+    } catch {
+      window.location.href = buildMailtoHref();
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus("Sending...");
+    setStatus("sending");
+    setErrorMessage("");
 
     try {
-      const response = await fetch(
-        "https://formsubmit.co/ajax/tusharsen508@gmail.com",
-        {
+      if (WEB3FORMS_KEY) {
+        const body = new FormData();
+        body.append("access_key", WEB3FORMS_KEY);
+        body.append("subject", `New Portfolio Message from ${form.name}`);
+        body.append("from_name", "Tushar Sen Portfolio");
+        body.append("replyto", form.email);
+        body.append("name", form.name);
+        body.append("email", form.email);
+        body.append("message", form.message);
+
+        const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify({
-            name: form.name,
-            email: form.email,
-            message: form.message,
-            _subject: "New Portfolio Contact Message",
-            _template: "table",
-          }),
+          body,
+        });
+
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok || !payload.success) {
+          throw new Error(payload.message || "Email relay could not send.");
         }
-      );
+      } else if (FORMSPREE_ENDPOINT) {
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(e.currentTarget),
+        });
 
-      const data = await response.json();
+        if (!res.ok) {
+          throw new Error("Could not deliver via Formspree.");
+        }
+      } else {
+        const response = await fetch(
+          `https://formsubmit.co/ajax/${CONTACT_EMAIL}`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              name: form.name,
+              email: form.email,
+              message: form.message,
+              _subject: "New Portfolio Contact Message",
+              _template: "table",
+            }),
+          }
+        );
 
-      if (
-        !response.ok ||
-        data.success === "false" ||
-        data.success === false
-      ) {
-        throw new Error(data.message || "Message sending failed");
+        const rawText = await response.text();
+        let data = {};
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = {};
+        }
+
+        if (response.status >= 500) {
+          throw new Error("RELAY_DOWN");
+        }
+
+        if (
+          !response.ok ||
+          data.success === "false" ||
+          data.success === false
+        ) {
+          throw new Error(data.message || "RELAY_DOWN");
+        }
       }
 
       setStatus("success");
       setForm({ name: "", email: "", message: "" });
     } catch (error) {
       console.error("Contact form error:", error);
+      const rawMsg = error?.message || "";
+      const isNetworkOrRelayDown =
+        rawMsg === "RELAY_DOWN" ||
+        rawMsg.toLowerCase().includes("failed to fetch") ||
+        rawMsg.toLowerCase().includes("network") ||
+        rawMsg.toLowerCase().includes("load failed");
+
+      setErrorMessage(
+        isNetworkOrRelayDown
+          ? "The online form relay (FormSubmit) is currently down/unreachable. Use either option below to reach me directly."
+          : rawMsg ||
+              "Could not send via web form right now. Use either option below to reach me directly."
+      );
       setStatus("error");
     }
   };
@@ -99,11 +183,14 @@ function Contact() {
           </p>
 
           <div className="contact-direct-list">
-            <a href="mailto:tusharsen508@gmail.com" className="contact-direct-item">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="contact-direct-item"
+            >
               <span className="contact-direct-icon" aria-hidden="true">
                 <Mail size={16} />
               </span>
-              <span>tusharsen508@gmail.com</span>
+              <span>{CONTACT_EMAIL}</span>
               <ArrowUpRight size={15} className="contact-arrow" />
             </a>
 
@@ -140,7 +227,7 @@ function Contact() {
               LinkedIn <ArrowUpRight size={14} />
             </a>
 
-            <a href="mailto:tusharsen508@gmail.com">
+            <a href={`mailto:${CONTACT_EMAIL}`}>
               Email <ArrowUpRight size={14} />
             </a>
           </div>
@@ -183,13 +270,14 @@ function Contact() {
 
             <motion.button
               type="submit"
-              disabled={status === "Sending..."}
+              className="contact-submit-btn"
+              disabled={status === "sending"}
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
               transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
             >
               <Send size={15} />
-              {status === "Sending..." ? "Sending..." : "Send Message"}
+              {status === "sending" ? "Sending..." : "Send Message"}
             </motion.button>
 
             <AnimatePresence mode="wait">
@@ -218,15 +306,40 @@ function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                 >
-                  <AlertCircle size={16} />
-                  <span>
-                    Message could not be sent. Please try again or email me
-                    directly.
-                  </span>
+                  <AlertCircle size={16} className="form-status-icon" />
+                  <div className="form-status-body">
+                    <span>{errorMessage}</span>
+                    <div className="form-fallback-actions">
+                      <a
+                        href={buildMailtoHref()}
+                        className="form-fallback-link"
+                      >
+                        <Mail size={13} />
+                        Open in Email App
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyFallback}
+                        className="form-fallback-link"
+                      >
+                        {copiedFallback ? (
+                          <>
+                            <Check size={13} />
+                            Copied {CONTACT_EMAIL}
+                          </>
+                        ) : (
+                          <>
+                            <Copy size={13} />
+                            Copy Email
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
                 </motion.div>
               )}
 
-              {status === "Sending..." && (
+              {status === "sending" && (
                 <motion.div
                   key="sending"
                   className="form-status"
