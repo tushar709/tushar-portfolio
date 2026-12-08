@@ -147,7 +147,7 @@ function Contact() {
         isNetworkOrRelayDown
           ? "The online form relay (FormSubmit) is currently down/unreachable. Use either option below to reach me directly."
           : rawMsg ||
-              "Could not send via web form right now. Use either option below to reach me directly."
+          "Could not send via web form right now. Use either option below to reach me directly."
       );
       setStatus("error");
     }
